@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3002ddb3_dad2fb7e",
+        "filename": "checks/buildifier/common.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 36718
+      },
+      "writtenOn": "2024-04-05T20:49:38Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "7e370473_d597024c",
+      "revId": "472cd15550fe82471656045970f0d4bff4e993e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a41d74b_c04831a1",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-05T20:27:53Z",
       "side": 1,
       "message": "```suggestion\n    data[\"files\"] \u003d [f for f in data[\"files\"] if f[\"warnings\"]]\n```",
+      "revId": "472cd15550fe82471656045970f0d4bff4e993e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e73f321_98a2a82b",
+        "filename": "checks/buildifier/common.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 36718
+      },
+      "writtenOn": "2024-04-05T20:49:38Z",
+      "side": 1,
+      "message": "The \"warnings\" entry is a list, so I want to see if it\u0027s empty or not. I\u0027ll update the var to \"f\" instead of \"i\" though.",
+      "parentUuid": "2a41d74b_c04831a1",
       "revId": "472cd15550fe82471656045970f0d4bff4e993e1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
@@ -58,6 +94,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5613f23_84911b27",
+        "filename": "checks/buildifier/common.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 36718
+      },
+      "writtenOn": "2024-04-05T20:49:38Z",
+      "side": 1,
+      "message": "Oop, good catch. Fixed.",
+      "parentUuid": "4719cc7e_ba527156",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "472cd15550fe82471656045970f0d4bff4e993e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e30a9e2_4000962e",
@@ -71,6 +131,30 @@
       "writtenOn": "2024-04-05T20:27:53Z",
       "side": 1,
       "message": "did you mean to move this out of the loop?\n```suggestion\n        if len(msg) \u003e 0:\n            msg \u003d \"\\n -\u003e \" + msg\n        tempfiles[filename] \u003d ctx.io.tempfile(ctx.io.read_file(filename), name \u003d filename)\n    ctx.os.exec(command + tempfiles.values()).wait()\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "472cd15550fe82471656045970f0d4bff4e993e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f40699_5a203918",
+        "filename": "checks/buildifier/common.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 36718
+      },
+      "writtenOn": "2024-04-05T20:49:38Z",
+      "side": 1,
+      "message": "Ah no I did not, thanks!\nThere was a rogue tab in there earlier and I must have accidentally done this while deleting it.",
+      "parentUuid": "8e30a9e2_4000962e",
       "range": {
         "startLine": 44,
         "startChar": 0,
