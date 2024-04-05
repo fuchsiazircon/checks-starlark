@@ -8,7 +8,7 @@ load(
     "./common.star",
     "apply_fixes_to_files",
     "get_affected_files",
-    "get_files_with_warnings",
+    "get_unformatted_files",
 )
 
 def _buildifier_format(
@@ -29,7 +29,7 @@ def _buildifier_format(
 
     # Run buildifier to identify the files that need to be formatted.
     command = [tool] + extra_args + ["--format=json", "--mode=check"]
-    files_to_format = get_files_with_warnings(ctx, command, files)
+    files_to_format = get_unformatted_files(ctx, command, files)
     if not files_to_format:
         return
 
@@ -43,4 +43,4 @@ def _buildifier_format(
         emit_message = emit_message,
     )
 
-buildifier_format = shac.check(_buildifier_format)
+buildifier_format = shac.check(_buildifier_format, formatter = True)
