@@ -15,11 +15,24 @@ def get_affected_files(ctx, file_filter = lambda x: True):
            file_filter(f)
     ]
 
-def get_files_with_warnings(ctx, command, files):
+def _run_command(ctx, command, files):
     res = ctx.os.exec(command + files, ok_retcodes = (0, 4)).wait()
     if res.retcode != 0:
         fail(res)
-    data = json.decode(res.stdout)
+    return json.decode(res.stdout)
+
+def get_unformatted_files(ctx, command, files):
+    data = _run_command(ctx, command, files)
+    if data["success"]:
+        return None
+    data["files"] = [i for i in data["files"] if not i["formatted"]]
+    return data
+
+def get_files_with_warnings(ctx, command, files):
+    data = _run_command(ctx, command, files)
+    if data["success"]:
+        return None
+    data["files"] = [i for i in data["files"] if i["warnings"]]
     return data
 
 def apply_fixes_to_files(ctx, command, data, emit_level = "error", emit_message = "File is not linted."):
@@ -28,18 +41,10 @@ def apply_fixes_to_files(ctx, command, data, emit_level = "error", emit_message 
     for file in data["files"]:
         filename = file["filename"]
         msg = "\n -> ".join([s["message"] for s in file["warnings"]])
-	if len(msg) > 0:
-	    msg = "\n -> " + msg
-
-        # Buildifier doesn't have a dry-run mode that prints the formatted file
-        # to stdout, so copy each file to a temporary file and format the
-        # temporary file in-place to obtain the formatted result.
-        tempfiles[filename] = ctx.io.tempfile(
-            ctx.io.read_file(filename),
-            name = filename,
-        )
+        if len(msg) > 0:
+            msg = "\n -> " + msg
         warning_messages[filename] = msg
-
+        tempfiles[filename] = ctx.io.tempfile(ctx.io.read_file(filename), name = filename)
     ctx.os.exec(command + tempfiles.values()).wait()
 
     for filepath, temp in tempfiles.items():
