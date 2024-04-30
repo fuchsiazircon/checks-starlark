@@ -7,13 +7,14 @@
 load(
     "./common.star",
     "apply_fixes_to_files",
+    "default_tool",
     "get_affected_files",
     "get_unformatted_files",
 )
 
 def _buildifier_format(
         ctx,
-        tool = "buildifier",
+        tool = default_tool(ctx),
         extra_args = [],
         emit_level = "error",
         emit_message = "File is not formatted",

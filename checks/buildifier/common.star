@@ -2,7 +2,9 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-"""Rule for running size checker on product and package."""
+"""Common helper functions for the starlark checks."""
+
+def default_tool(ctx): return "buildifier"
 
 def get_affected_files(ctx, file_filter = lambda x: True):
     return [
