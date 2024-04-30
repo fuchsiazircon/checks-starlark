@@ -13,7 +13,7 @@ load(
 
 def _buildifier_format(
         ctx,
-        tool = "buildifier",
+        tool_ctx = lambda ctx: "buildifier",
         extra_args = [],
         emit_level = "error",
         emit_message = "File is not formatted",
@@ -21,6 +21,7 @@ def _buildifier_format(
         # For testing
         file_filter = lambda x: True):
     """Formats Starlark/Bazel files using buildifier."""
+    tool = tool_ctx(ctx)
 
     # Get list of affected starlark files in the workspace.
     files = get_affected_files(ctx, file_filter = file_filter)
