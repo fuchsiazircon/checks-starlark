@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c40bac_d2eede59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-05-01T07:04:07Z",
+      "side": 1,
+      "message": "LGTM, do you need to change https://fuchsia.googlesource.com/fuchsia-infra-bazel-rules/+/refs/heads/main/shac/checks/common.star as well?",
+      "revId": "0032db941d983fa0d23016d283bf1c6279be2681",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
