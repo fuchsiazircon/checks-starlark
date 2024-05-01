@@ -16,6 +16,24 @@
       "message": "LGTM, do you need to change https://fuchsia.googlesource.com/fuchsia-infra-bazel-rules/+/refs/heads/main/shac/checks/common.star as well?",
       "revId": "0032db941d983fa0d23016d283bf1c6279be2681",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd0ee140_793d02cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 36718
+      },
+      "writtenOn": "2024-05-01T14:45:47Z",
+      "side": 1,
+      "message": "yes I\u0027ll be updating them to use these shared checks today, thanks!",
+      "parentUuid": "d5c40bac_d2eede59",
+      "revId": "0032db941d983fa0d23016d283bf1c6279be2681",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
