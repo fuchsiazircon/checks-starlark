@@ -8,8 +8,9 @@ load("checks/buildifier/lint.star", "buildifier_lint")
 def register_buildifier_format(**kwargs):
     # Available arguments:
     #
-    #   tool: Path to buildifier host-tool
-    #     Must exist in and be rlative to the local workspace.
+    #   tool_ctx: Lambda function returning a path to buildifier host-tool
+    #     Takes one parameter of type "ctx".
+    #     Must exist in and be relative to the local workspace.
     #
     #   extra_args: Additional arguments passed directly to buildifier.
     #     list of strings
@@ -25,8 +26,9 @@ def register_buildifier_format(**kwargs):
 def register_buildifier_lint(**kwargs):
     # Available arguments:
     #
-    #   tool: Path to buildifier host-tool
-    #     Must exist in and be rlative to the local workspace.
+    #   tool_ctx: Lambda function returning a path to buildifier host-tool
+    #     Takes one parameter of type "ctx".
+    #     Must exist in and be relative to the local workspace.
     #
     #   extra_args: Additional arguments passed directly to buildifier.
     #     list of strings

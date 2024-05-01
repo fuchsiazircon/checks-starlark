@@ -13,7 +13,7 @@ load(
 
 def _buildifier_lint(
         ctx,
-        tool = "buildifier",
+        tool_ctx = lambda ctx: "buildifier",
         extra_args = [],
         emit_level = "error",
         emit_message = "File is not linted",
@@ -21,6 +21,7 @@ def _buildifier_lint(
         # For testing
         file_filter = lambda x: True):
     """Lints Starlark/Bazel files using buildifier."""
+    tool = tool_ctx(ctx)
 
     # Get list of affected starlark files in the workspace.
     files = get_affected_files(ctx, file_filter = file_filter)
